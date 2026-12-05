@@ -1281,7 +1281,7 @@ export function mountBlock(root, content, headlines) {
   // The headlines, read from the blog on the server. With none, the card keeps just its line and button.
   if (headlines.length) {
     newsstand.userData.rows = headlines.slice(0, 3).map((it) => ({ t: it.title, d: it.date, href: it.href }));
-    newsstand.userData.chips = [`${headlines.length} ${content.hints.takes}`, ...(content.newsstand.tags || [])];
+    newsstand.userData.chips = [...(content.newsstand.tags || [])];
   }
 
   // ---------- trees, lamps, benches ----------
